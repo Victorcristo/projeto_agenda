@@ -1,4 +1,4 @@
-## Agenda de Contatos em Python desenvolvida por Victor Cristo
+## Agenda de Contatos
 
 Este projeto é uma aplicação de agenda de contatos desenvolvida em Python com auxílio de inteligência artificial com foco em demonstrar eficácia, organização, clareza de código, agilidade para a construção do código e conhecimento em programação durante a alteração de possíveis falhas na execução do programa.
 
