@@ -47,3 +47,51 @@ class Agenda:
             print(f"Contato marcado como {estado}.")
         except IndexError:
             print("Índice inválido.")
+
+def menu():
+    print("\n--- Agenda de Contatos ---")
+    print("1. Adicionar contato")
+    print("2. Listar contatos")
+    print("3. Editar contato")
+    print("4. Deletar contato")
+    print("5. Marcar/desmarcar favorito")
+    print("6. Listar favoritos")
+    print("0. Sair")
+
+def main():
+    agenda = Agenda()
+    while True:
+        menu()
+        escolha = input("Escolha uma opção: ")
+        if escolha == '1':
+            nome = input("Nome: ")
+            telefone = input("Telefone: ")
+            email = input("Email: ")
+            favorito = input("Favorito? (s/n): ").lower() == 's'
+            agenda.adicionar(Contato(nome, telefone, email, favorito))
+            print("Contato adicionado!")
+        elif escolha == '2':
+            agenda.listar()
+        elif escolha == '3':
+            agenda.listar()
+            idx = int(input("Digite o número do contato para editar: ")) - 1
+            nome = input("Novo nome (deixe vazio para manter): ")
+            telefone = input("Novo telefone (deixe vazio para manter): ")
+            email = input("Novo email (deixe vazio para manter): ")
+            agenda.editar(idx, nome or None, telefone or None, email or None)
+        elif escolha == '4':
+            agenda.listar()
+            idx = int(input("Digite o número do contato para deletar: ")) - 1
+            agenda.deletar(idx)
+        elif escolha == '5':
+            agenda.listar()
+            idx = int(input("Digite o número do contato: ")) - 1
+            atual = agenda.contatos[idx].favorito if 0 <= idx < len(agenda.contatos) else False
+            agenda.marcar_favorito(idx, not atual)
+        elif escolha == '6':
+            agenda.listar(favoritos=True)
+        elif escolha == '0':
+            print("Saindo...")
+            break
+        else:
+            print("Opção inválida.")
