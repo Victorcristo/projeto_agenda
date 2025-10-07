@@ -95,3 +95,6 @@ def main():
             break
         else:
             print("Opção inválida.")
+
+if __name__ == "__main__":
+    main()
